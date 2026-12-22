@@ -744,16 +744,18 @@ export const IsometricBedroom: React.FC<IsometricBedroomProps> = ({
       </g>
 
       {/* Breathing SLEEPING CAT (curls on the cozy rug, inspired by 10 PM Sustainable ref!) */}
-      <g className="anim-cat" transform={`translate(${rugCenter.x + 12}, ${rugCenter.y + 4})`} pointerEvents="none">
-        <ellipse cx="0" cy="4" rx="20" ry="11" fill="#C98A69" />
-        <ellipse cx="-10" cy="0" rx="9" ry="8" fill="#C98A69" />
-        {/* Tiny tabby stripes */}
-        <path d="M-3,-2 L-1,5 M5,-3 L7,5 M11,-1 L12,4" stroke="#8C5338" strokeWidth="2.2" strokeLinecap="round" opacity="0.65" />
-        {/* Ears */}
-        <polygon points="-16,-5 -13,-14 -8,-6" fill="#C98A69" />
-        <polygon points="-10,-6 -6,-14 -3,-5" fill="#C98A69" />
-        {/* Tail */}
-        <path d="M15,5 Q26,3 20,12" stroke="#C98A69" strokeWidth="4.2" fill="none" strokeLinecap="round" />
+      <g transform={`translate(${rugCenter.x + 12}, ${rugCenter.y + 4})`} pointerEvents="none">
+        <g className="anim-cat">
+          <ellipse cx="0" cy="4" rx="20" ry="11" fill="#C98A69" />
+          <ellipse cx="-10" cy="0" rx="9" ry="8" fill="#C98A69" />
+          {/* Tiny tabby stripes */}
+          <path d="M-3,-2 L-1,5 M5,-3 L7,5 M11,-1 L12,4" stroke="#8C5338" strokeWidth="2.2" strokeLinecap="round" opacity="0.65" />
+          {/* Ears */}
+          <polygon points="-16,-5 -13,-14 -8,-6" fill="#C98A69" />
+          <polygon points="-10,-6 -6,-14 -3,-5" fill="#C98A69" />
+          {/* Tail */}
+          <path d="M15,5 Q26,3 20,12" stroke="#C98A69" strokeWidth="4.2" fill="none" strokeLinecap="round" />
+        </g>
       </g>
 
       {/* =================================================== */}
@@ -971,11 +973,8 @@ export const IsometricBedroom: React.FC<IsometricBedroomProps> = ({
       {/* =================================================== */}
       {/* EXPRESSIVE INDIE PROTAGONIST (Chair + Posture)      */}
       {/* =================================================== */}
-      <g
-        transform={`translate(${charSeat.x}, ${charSeat.y})`}
-        className="anim-breath"
-        pointerEvents="none"
-      >
+      <g transform={`translate(${charSeat.x}, ${charSeat.y})`} pointerEvents="none">
+        <g className="anim-breath">
         {/* Swivel chair shadow */}
         <ellipse cx="0" cy="4" rx="22" ry="11" fill="rgba(16,12,10,0.26)" />
         {/* Chair base & stem */}
@@ -1004,6 +1003,7 @@ export const IsometricBedroom: React.FC<IsometricBedroomProps> = ({
           {game.consecutiveFocusSessions >= 2 && (
             <circle cx="5" cy="-68" r="24" fill="none" stroke="#89A99A" strokeWidth="1.6" strokeDasharray="4 4" opacity="0.72" />
           )}
+        </g>
         </g>
       </g>
 
