@@ -1,0 +1,29 @@
+# Too Many Tomorrows — 90-Second Demo Narration Script
+# Voice: en-US-AndrewNeural
+
+[00.0s – 09.0s] (scene-01)
+Every morning, I wake up wanting to learn new technologies, build projects, prepare for internships, and finish my college work.
+
+[09.0s – 17.5s] (scene-02)
+But trying to do everything often means completing nothing. So I turned that problem into a game.
+
+[17.5s – 25.0s] (scene-03)
+This is Too Many Tomorrows. You have one day, limited energy, and more ambitions than time.
+
+[25.0s – 39.0s] (scene-04)
+Every decision changes your room. Unfinished commitments pile up, distractions break your momentum, and watching tutorials can make you feel productive without actually moving forward.
+
+[39.0s – 52.0s] (scene-05)
+Say yes to every tempting opportunity and your desk fills with obligations. Your focus fractures. Your stress climbs.
+
+[52.0s – 64.5s] (scene-06)
+But when you prioritize, apply what you've learned, and protect your energy, your room begins to calm down and real milestones click into place.
+
+[64.5s – 76.5s] (scene-07)
+At ten PM, you meet your future self — who inherits what you actually finished, and the gap between feeling busy and making progress.
+
+[76.5s – 84.0s] (scene-08)
+With optional Gemini integration, your own real-life responsibilities become personalized playable dilemmas.
+
+[84.0s – 90.0s] (scene-09)
+Too Many Tomorrows isn't about getting everything done. It's about deciding what deserves your today.
