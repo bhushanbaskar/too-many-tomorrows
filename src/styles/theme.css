@@ -1,0 +1,323 @@
+:root {
+  --midnight: #171c2b;
+  --midnight-soft: #22293e;
+  --midnight-elev: #2a334c;
+  --paper: #eacca4;
+  --paper-soft: #f1dcc0;
+  --amber: #d6a15d;
+  --amber-bright: #e9bb7a;
+  --sage: #89a99a;
+  --sage-deep: #5d7e6f;
+  --coral: #cb7775;
+  --coral-deep: #a85452;
+  --ivory: #f5ede0;
+  --ink: #241f1c;
+  --ink-muted: #5a5049;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --shadow-soft: 0 18px 50px rgba(10, 13, 24, 0.34);
+  --shadow-card: 0 10px 30px rgba(10, 13, 24, 0.28);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--midnight);
+  color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+[role='button']:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2.5px solid var(--amber-bright);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle paper grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(245, 237, 224, 0.9) 0.7px, transparent 0.7px);
+  background-size: 6px 6px;
+}
+
+/* Room interactive hover/focus polish */
+.room-interactive {
+  cursor: pointer;
+  transition: filter 220ms ease, transform 220ms ease;
+}
+
+.room-interactive:hover,
+.room-interactive:focus-visible,
+.room-interactive.is-selected {
+  filter: drop-shadow(0 0 10px rgba(233, 187, 122, 0.58)) brightness(1.04);
+}
+
+.room-interactive:focus {
+  outline: none;
+}
+
+/* Ambient animations */
+@keyframes dustFloat {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate(12px, -18px);
+    opacity: 0.52;
+  }
+}
+
+@keyframes gentleBreath {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-1.8px) scaleY(1.018);
+  }
+}
+
+@keyframes plantSway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translate(0, -10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-18px, 85px);
+    opacity: 0;
+  }
+}
+
+@keyframes notifPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes catSleep {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.anim-dust {
+  animation: dustFloat 9s ease-in-out infinite;
+}
+
+.anim-breath {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: gentleBreath 4.2s ease-in-out infinite;
+}
+
+.anim-plant {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: plantSway 6.5s ease-in-out infinite;
+}
+
+.anim-rain {
+  animation: rainFall 1.8s linear infinite;
+}
+
+.anim-notif {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: notifPulse 2.1s ease-in-out infinite;
+}
+
+.anim-cat {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: catSleep 4.8s ease-in-out infinite;
+}
+
+.anim-star {
+  animation: starTwinkle 3.8s ease-in-out infinite;
+}
+
+/* Scrollbar minimalism */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(234, 204, 164, 0.22);
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-dust,
+  .anim-breath,
+  .anim-plant,
+  .anim-rain,
+  .anim-notif,
+  .anim-cat,
+  .anim-star {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Reusable button styles */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 237, 224, 0.24);
+  background: linear-gradient(135deg, #e5b774 0%, #c98f4a 100%);
+  color: #1c1612;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(214, 161, 93, 0.28);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 30px rgba(214, 161, 93, 0.36);
+  filter: brightness(1.04);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 204, 164, 0.32);
+  background: rgba(23, 28, 43, 0.56);
+  color: var(--ivory);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(234, 204, 164, 0.14);
+  border-color: rgba(234, 204, 164, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(245, 237, 224, 0.78);
+  font-weight: 500;
+  font-size: 0.85rem;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(245, 237, 224, 0.08);
+  color: var(--ivory);
+}
+
+/* Custom utility responsive layout */
+@media (max-width: 900px) {
+  .game-layout-panel {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    top: auto !important;
+    width: auto !important;
+    max-height: 46vh !important;
+  }
+}
