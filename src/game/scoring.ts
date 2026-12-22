@@ -75,9 +75,9 @@ export function evaluateEnding(state: GameState): Ending {
     state.timeAllocation.eat_meal +
     state.timeAllocation.exercise;
 
-  // 1. Burnt-Out Hero: High actual output or completed tasks, but paid with severe depletion/stress
+  // 1. Burnt-Out Hero: Actually COMPLETED real deliverables, but paid with severe depletion/stress
   if (
-    (state.actualProgress >= 55 || completedCount >= 2 || (priorityTotal > 0 && priorityDone >= priorityTotal)) &&
+    (completedCount >= 2 || (completedCount >= 1 && priorityDone >= 1)) &&
     (state.energy <= 28 || state.stress >= 72)
   ) {
     return ENDINGS.burnt_out_hero;
@@ -85,39 +85,49 @@ export function evaluateEnding(state: GameState): Ending {
 
   // 2. Sustainable Builder: Meaningful real progress, priorities respected, healthy energy/stress
   if (
-    (completedCount >= 1 || state.actualProgress >= 52) &&
-    (priorityTotal === 0 || priorityDone >= 1 || state.actualProgress >= 62) &&
+    completedCount >= 1 &&
+    (priorityTotal === 0 || priorityDone >= 1 || state.actualProgress >= 65) &&
     state.energy >= 35 &&
     state.stress <= 62
   ) {
     return ENDINGS.sustainable_builder;
   }
 
-  // 3. The Collector: Accepted extra obligations / high context switching / scattered unfinished work
+  // 3. The Escape Artist: Avoided cognitive work & tutorials in favor of heavy recovery / phone scrolling
   if (
-    (totalCommitmentsAdded >= 2 && activeUnfinishedCount >= 3) ||
-    (state.acceptedOpportunitiesCount >= 2 && completedCount === 0 && state.contextSwitchCount >= 2)
+    tutorialMinutes < 90 &&
+    (workMinutes <= 90 || (restMinutes >= 210 && completedCount === 0))
   ) {
-    return ENDINGS.collector;
+    return ENDINGS.escape_artist;
   }
 
-  // 4. The Busy Ghost: Large gap between perceived productivity and actual progress,
-  // or heavy tutorial/phone time with low completed deliverables
+  // 4. The Busy Ghost: Tutorial addiction OR frantic switching with little finished output
   if (
-    (progressGap >= 18 && completedCount <= 1) ||
-    (tutorialMinutes >= 90 && state.actualProgress < 42) ||
-    (state.contextSwitchCount >= 4 && state.actualProgress < 45)
+    (tutorialMinutes >= 120 && completedCount <= 1 && progressGap >= 30) ||
+    (state.contextSwitchCount >= 6 && completedCount === 0 && state.acceptedOpportunitiesCount <= 2) ||
+    (progressGap >= 45 && completedCount === 0)
   ) {
     return ENDINGS.busy_ghost;
   }
 
-  // 5. The Escape Artist: Low work output and lots of rest/phone avoidance
-  if (workMinutes <= 120 || restMinutes >= 210 || state.actualProgress < 35) {
+  // 5. The Collector: Accepted too many obligations and left them unfinished
+  if (
+    (totalCommitmentsAdded >= 2 && activeUnfinishedCount >= 3) ||
+    (state.acceptedOpportunitiesCount >= 2 && completedCount === 0)
+  ) {
+    return ENDINGS.collector;
+  }
+
+  // 6. Clean fallbacks
+  if (progressGap >= 18 && completedCount <= 1) {
+    return ENDINGS.busy_ghost;
+  }
+
+  if (state.actualProgress < 40 && state.energy >= 45) {
     return ENDINGS.escape_artist;
   }
 
-  // Balanced fallback: if actual progress is decent, grant Sustainable Builder; otherwise Busy Ghost
-  if (state.actualProgress >= 45 && state.energy >= 30) {
+  if (completedCount >= 1 && state.energy >= 30) {
     return ENDINGS.sustainable_builder;
   }
 

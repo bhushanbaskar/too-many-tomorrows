@@ -191,14 +191,16 @@ export function applyPlanOperation(
 
   const fc = state.feedbackCounter + 1;
 
+  // Anti-exploit: free desk sorting does NOT grant repeatable stress/focus farming.
+  // Only dropping a real obligation gives a one-time modest stress relief.
   return {
     ...state,
     commitments: nextCommitments,
     chosenPriorityIds: nextPriorityIds,
     currentTaskId: nextTask,
     declinedOpportunitiesCount: state.declinedOpportunitiesCount + declinedDelta,
-    focus: clamp(state.focus + (operation === 'focus_reset' ? 6 : 2), 0, 100),
-    stress: clamp(state.stress - (operation === 'decline' ? 6 : 3), 0, 100),
+    focus: state.focus,
+    stress: clamp(state.stress - (declinedDelta > 0 ? 5 : 0), 0, 100),
     feedbackCounter: fc,
     lastFeedback: {
       id: fc,
@@ -465,8 +467,17 @@ export function applyPlayerAction(state: GameState, action: PlayerAction): Actio
 
       knowledgeDelta = gainedKnowledge;
       actualProgressDelta = Number((ACTION_BALANCE.watchTutorial.actualProgressLeak * scale).toFixed(2));
-      // Deliberately keeps perceived productivity feeling encouraging
-      perceivedDelta = Number((ACTION_BALANCE.watchTutorial.basePerceivedGain * scale).toFixed(2));
+      // Diminishes gently so perception stays believable (not 10x inflated) while still feeling rewarding
+      const perceivedDiminish = Math.pow(
+        ACTION_BALANCE.watchTutorial.perceivedDiminishingPerStreak,
+        state.tutorialStreak
+      );
+      perceivedDelta = Number(
+        Math.max(
+          ACTION_BALANCE.watchTutorial.minPerceivedGain,
+          ACTION_BALANCE.watchTutorial.basePerceivedGain * perceivedDiminish * scale
+        ).toFixed(2)
+      );
       energyDelta = -Math.round(ACTION_BALANCE.watchTutorial.energyCost * scale);
       stressDelta = Math.round(ACTION_BALANCE.watchTutorial.stressGain * scale);
       focusDelta = ACTION_BALANCE.watchTutorial.focusDelta;

@@ -15,7 +15,7 @@ export const DEFAULT_SCENARIO: Scenario = {
       shortLabel: 'Prototype',
       category: 'project',
       description: 'Finish the interactive build milestone before evening demo prep.',
-      requiredProgress: 75,
+      requiredProgress: 85,
       deadlineMinute: 21 * 60, // 9:00 PM
       priority: 'primary',
       roomAnchor: 'laptop',
@@ -27,7 +27,7 @@ export const DEFAULT_SCENARIO: Scenario = {
       shortLabel: 'Lab Report',
       category: 'assignment',
       description: 'Turn in the scheduling analysis before the portal closes.',
-      requiredProgress: 60,
+      requiredProgress: 70,
       deadlineMinute: 18 * 60, // 6:00 PM
       priority: 'secondary',
       roomAnchor: 'books',
@@ -39,7 +39,7 @@ export const DEFAULT_SCENARIO: Scenario = {
       shortLabel: 'Interview',
       category: 'interview',
       description: 'Work through core data structures and explain your reasoning aloud.',
-      requiredProgress: 55,
+      requiredProgress: 65,
       deadlineMinute: 22 * 60, // 10:00 PM
       priority: 'optional',
       roomAnchor: 'desk',
